@@ -3,18 +3,21 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import Portfolio from './pages/Portfolio';
 import Checkout from './pages/Checkout';
 import { Catalog, ProductDetails, CartPage, AuthPage, FavoritesPage, AccountPage, OrdersPage, TrackingPage, StaticPage, AdminPage } from './pages/Pages';
 
 function App() {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith('/admin');
+  const isPortfolio = pathname.startsWith('/portfolio');
   return (
     <div className="app-shell">
-      {!isAdmin && <Header />}
+      {!isAdmin && !isPortfolio && <Header />}
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/boutique" element={<Catalog title="Toute la boutique" />} />
         <Route path="/vetements" element={<Catalog title="Vêtements" categoryList={['Femme','Homme','Enfant','Femme voilée']} />} />
         <Route path="/femme" element={<Catalog title="Collection femme" category="Femme" subcategories={['Robes','Ensembles','Jupes','Pantalons','Jeans','Chemises','Blouses','Tops','Vestes','Manteaux','Chaussures','Sacs','Bijoux','Accessoires']} />} />
@@ -48,7 +51,7 @@ function App() {
         <Route path="/admin/*" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {!isAdmin && <Footer />}
+      {!isAdmin && !isPortfolio && <Footer />}
     </div>
   );
 }
