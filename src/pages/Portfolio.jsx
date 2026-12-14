@@ -205,6 +205,7 @@ function Portfolio() {
             <span>BN</span><strong>Byha Niang</strong>
           </a>
           <p>Créatrice de sites web · Développeuse web</p>
+          <Link className="portfolio-privacy-link" to="/confidentialite">Confidentialité</Link>
           <span>© 2026 Byha Niang</span>
         </div>
       </footer>

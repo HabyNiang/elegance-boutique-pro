@@ -651,9 +651,19 @@
 }
 
 .portfolio-footer p,
-.portfolio-footer > div > span {
+.portfolio-footer > div > span,
+.portfolio-privacy-link {
   margin: 0;
   font-size: 10px;
+}
+
+.portfolio-privacy-link {
+  color: rgba(255, 255, 255, .66);
+  text-decoration: none;
+}
+
+.portfolio-privacy-link:hover {
+  color: white;
 }
 
 @media (max-width: 800px) {

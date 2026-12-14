@@ -2,6 +2,7 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import CloudflareAnalytics from './components/CloudflareAnalytics';
 import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
 import Checkout from './pages/Checkout';
@@ -13,6 +14,7 @@ function App() {
   const isPortfolio = pathname.startsWith('/portfolio');
   return (
     <div className="app-shell">
+      {!isAdmin && <CloudflareAnalytics />}
       {!isAdmin && !isPortfolio && <Header />}
 
       <Routes>
