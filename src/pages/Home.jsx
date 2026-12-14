@@ -5,6 +5,7 @@ import Categories from '../components/Categories';
 import './Home.css';
 import Products from '../components/Products';
 import { products } from '../data/products';
+import { assetUrl } from '../utils/assetUrl';
 
 function Home() {
   const [subscribed, setSubscribed] = useState(false);
@@ -12,10 +13,10 @@ function Home() {
   const newArrivals = products.filter((product) => product.badge === 'Nouveau');
   const promotions = products.filter((product) => product.oldPrice);
   const collections = [
-    { title: 'Femme', text: 'Des pièces élégantes pour chaque occasion.', to: '/femme', image: '/images/collection-femme.jpg' },
-    { title: 'Homme', text: 'Un style soigné au quotidien.', to: '/homme', image: '/images/collection-homme.jpg' },
-    { title: 'Enfant', text: 'Le confort et le style pour les petits.', to: '/enfant', image: '/images/collection-enfant.jpg' },
-    { title: 'Mode mastour', text: 'Une sélection pudique et raffinée.', to: '/femme-voilee', image: '/images/mastour-collection.jpg' },
+    { title: 'Femme', text: 'Des pièces élégantes pour chaque occasion.', to: '/femme', image: assetUrl('images/collection-femme.jpg') },
+    { title: 'Homme', text: 'Un style soigné au quotidien.', to: '/homme', image: assetUrl('images/collection-homme.jpg') },
+    { title: 'Enfant', text: 'Le confort et le style pour les petits.', to: '/enfant', image: assetUrl('images/collection-enfant.jpg') },
+    { title: 'Mode mastour', text: 'Une sélection pudique et raffinée.', to: '/femme-voilee', image: assetUrl('images/mastour-collection.jpg') },
   ];
   return (
     <main>
@@ -27,7 +28,7 @@ function Home() {
           aria-hidden="true"
           onError={(event) => {
             event.currentTarget.onerror = null;
-            event.currentTarget.src = '/product-placeholder.svg';
+            event.currentTarget.src = assetUrl('product-placeholder.svg');
           }}
         />
         <div className="hero-content">
@@ -53,7 +54,7 @@ function Home() {
         <div className="section-heading"><span>POUR TOUTE LA FAMILLE</span><h2>Nos collections</h2><p>Explorez les univers Élégance Boutique.</p></div>
         <div className="collection-grid">
           {collections.map((collection) => <Link to={collection.to} className="collection-card" key={collection.title}>
-            <img src={collection.image} alt="" aria-hidden="true" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/product-placeholder.svg'; }} />
+            <img src={collection.image} alt="" aria-hidden="true" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = assetUrl('product-placeholder.svg'); }} />
             <div><span>Collection</span><h3>{collection.title}</h3><p>{collection.text}</p><b>Découvrir la collection →</b></div>
           </Link>)}
         </div>

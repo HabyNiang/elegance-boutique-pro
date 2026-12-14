@@ -4,6 +4,7 @@ import { Search, Minus, Plus, Trash2, User, Package, Heart, MapPin, CreditCard, 
 import ProductCard from '../components/ProductCard';
 import { products, formatPrice } from '../data/products';
 import { useCart } from '../context/useCart';
+import { assetUrl } from '../utils/assetUrl';
 import './Pages.css';
 
 export function Catalog({ title, category, categoryList, subcategories = [], promotions = false, badge = null }) {
@@ -58,7 +59,7 @@ export function ProductDetails() {
   return (
     <main className="page-main">
       <div className="container product-detail">
-        <div className="detail-gallery">{product.images.map((image, index) => <img key={image} className={index === 0 ? 'main-image' : ''} src={image} alt={`${product.name} ${index + 1}`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/product-placeholder.svg'; }}/>)}</div>
+        <div className="detail-gallery">{product.images.map((image, index) => <img key={image} className={index === 0 ? 'main-image' : ''} src={image} alt={`${product.name} ${index + 1}`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = assetUrl('product-placeholder.svg'); }}/>)}</div>
         <div className="detail-info">
           <Link className="breadcrumb" to="/boutique">Boutique</Link>
           <h1>{product.name}</h1><p className="reference">Référence: {product.reference}</p>
@@ -89,7 +90,7 @@ export function CartPage() {
   const delivery = cartTotal >= 50000 ? 0 : 2500;
   const discount = promoApplied ? Math.round(cartTotal * 0.1) : 0;
   return <main className="page-main"><div className="page-hero"><span>VOTRE PANIER</span><h1>Mes articles</h1></div><div className="container cart-layout">{!cart.length ? <div className="empty-state"><ShoppingEmpty/><h2>Votre panier est vide</h2><Link className="btn" to="/boutique">Découvrir la boutique</Link></div> : <>
-    <div className="cart-items">{cart.map((item) => <article className="cart-item" key={item.cartKey || `${item.id}-${item.size || ''}-${item.color || ''}`}><Link to={`/produit/${item.id}`}><img src={item.image} alt={item.name} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/product-placeholder.svg'; }}/></Link><div className="cart-item-info"><Link to={`/produit/${item.id}`}><h3>{item.name}</h3></Link><p>Taille: {item.size} · Couleur: {item.color}</p><strong>{formatPrice(item.price)}</strong></div><div className="quantity-control"><button onClick={() => updateQuantity(item.cartKey || `${item.id}-${item.size || ''}-${item.color || ''}`, item.quantity - 1)}><Minus/></button><span>{item.quantity}</span><button onClick={() => updateQuantity(item.cartKey || `${item.id}-${item.size || ''}-${item.color || ''}`, item.quantity + 1)}><Plus/></button></div><button className="remove-btn" onClick={() => removeFromCart(item.cartKey || `${item.id}-${item.size || ''}-${item.color || ''}`)} aria-label="Supprimer"><Trash2/></button></article>)}</div>
+    <div className="cart-items">{cart.map((item) => <article className="cart-item" key={item.cartKey || `${item.id}-${item.size || ''}-${item.color || ''}`}><Link to={`/produit/${item.id}`}><img src={item.image} alt={item.name} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = assetUrl('product-placeholder.svg'); }}/></Link><div className="cart-item-info"><Link to={`/produit/${item.id}`}><h3>{item.name}</h3></Link><p>Taille: {item.size} · Couleur: {item.color}</p><strong>{formatPrice(item.price)}</strong></div><div className="quantity-control"><button onClick={() => updateQuantity(item.cartKey || `${item.id}-${item.size || ''}-${item.color || ''}`, item.quantity - 1)}><Minus/></button><span>{item.quantity}</span><button onClick={() => updateQuantity(item.cartKey || `${item.id}-${item.size || ''}-${item.color || ''}`, item.quantity + 1)}><Plus/></button></div><button className="remove-btn" onClick={() => removeFromCart(item.cartKey || `${item.id}-${item.size || ''}-${item.color || ''}`)} aria-label="Supprimer"><Trash2/></button></article>)}</div>
     <aside className="order-summary"><h2>Récapitulatif</h2><div className="summary-row"><span>Sous-total</span><b>{formatPrice(cartTotal)}</b></div><div className="summary-row"><span>Livraison estimée</span><b>{delivery ? formatPrice(delivery) : 'Gratuite'}</b></div>{promoApplied && <div className="summary-row"><span>Réduction (ELEGANCE10)</span><b>-{formatPrice(discount)}</b></div>}<div className="promo"><input value={promo} onChange={(e) => setPromo(e.target.value)} placeholder="Code promo"/><button onClick={() => { const valid = promo.trim().toUpperCase() === 'ELEGANCE10'; setPromoApplied(valid); setPromoMessage(valid ? 'Code appliqué : 10 % de réduction.' : 'Code promo invalide.'); }}>Appliquer</button></div>{promoMessage && <p className={promoApplied ? 'promo-message success' : 'promo-message'} role="status">{promoMessage}</p>}<div className="summary-total"><span>Total</span><b>{formatPrice(cartTotal + delivery - discount)}</b></div><Link className="btn gold full" to="/commande">Passer la commande</Link></aside>
   </>}</div></main>
 }

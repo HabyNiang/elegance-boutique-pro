@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { assetUrl } from '../utils/assetUrl';
 import './Portfolio.css';
 
 const email = 'byha123niang@gmail.com';
@@ -78,7 +79,7 @@ function Portfolio() {
                     <i />
                     <i />
                   </div>
-                  <img src="/images/collection-femme.jpg" alt="" />
+                  <img src={assetUrl('images/collection-femme.jpg')} alt="" />
                   <div className="portfolio-art-caption">
                     <span>Projet e-commerce</span>
                     <b>Élégance Boutique</b>
@@ -106,7 +107,7 @@ function Portfolio() {
 
             <article className="portfolio-project-card">
               <div className="portfolio-project-image">
-                <img src="/images/collection-homme.jpg" alt="Visuel de la boutique Élégance Boutique" />
+                <img src={assetUrl('images/collection-homme.jpg')} alt="Visuel de la boutique Élégance Boutique" />
                 <span className="portfolio-project-label">Projet de démonstration</span>
                 <span className="portfolio-project-monogram">EB.</span>
               </div>

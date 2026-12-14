@@ -1,6 +1,7 @@
 
 import './Categories.css';
 import { Link } from 'react-router-dom';
+import { assetUrl } from '../utils/assetUrl';
 
 const categories = [
   {
@@ -20,7 +21,7 @@ const categories = [
   },
   {
     name: 'Accessoires',
-    image: '/images/accessoires-collection.jpg',
+    image: assetUrl('images/accessoires-collection.jpg'),
     to: '/accessoires'
   },
   {
@@ -42,7 +43,7 @@ function Categories() {
       <div className="categories-grid">
         {categories.map((category) => (
           <Link className="category-card" key={category.name} to={category.to}>
-            <img src={category.image} alt={category.name} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/product-placeholder.svg'; }} />
+            <img src={category.image} alt={category.name} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = assetUrl('product-placeholder.svg'); }} />
             <div className="category-overlay">
               <h3>{category.name}</h3>
               <span>Découvrir →</span>
