@@ -1,0 +1,41 @@
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #3b2923;
+  background: #fffdf9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --brown: #3b2923;
+  --gold: #b58b55;
+  --beige: #f3ede4;
+  --cream: #faf8f4;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #fffdf9; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { max-width: 100%; }
+#root { min-height: 100vh; }
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.page-main { flex: 1; }
+.container { max-width: 1280px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.page-hero { background: #f2ede5; padding: 55px 24px; text-align: center; }
+.page-hero span { color: #b58b55; letter-spacing: 3px; font-size: 11px; font-weight: 800; }
+.page-hero h1 { font-family: Georgia, serif; font-size: clamp(34px, 5vw, 52px); margin: 12px 0 8px; }
+.page-hero p { color: #756860; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; padding: 11px 20px; background: var(--brown); color: #fff; text-decoration: none; cursor: pointer; font-weight: 700; }
+.btn.gold { background: #b58b55; }
+.btn.outline { background: transparent; color: var(--brown); border: 1px solid #d8cfc4; }
+.btn.full { width: 100%; }
+.btn:disabled { opacity: .48; cursor: not-allowed; }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 7px; text-align: left; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 13px; font-weight: 700; }
+.field input, .field select, .field textarea { width: 100%; border: 1px solid #ddd4c8; background: #fff; padding: 12px 13px; color: #3b2923; outline: none; }
+.field textarea { min-height: 130px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #b58b55; box-shadow: 0 0 0 3px rgba(181,139,85,.12); }
+.empty-state { text-align: center; padding: 70px 20px; }
+.empty-state h2 { font-family: Georgia, serif; font-size: 32px; }
+.status { display: inline-flex; border-radius: 30px; background: #edf4e8; color: #4d7040; padding: 6px 10px; font-size: 12px; font-weight: 700; }

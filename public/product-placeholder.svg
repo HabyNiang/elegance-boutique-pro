@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#f3ede4"/>
+  <circle cx="400" cy="420" r="170" fill="#e3d5c2"/>
+  <path d="M280 720c30-140 210-140 240 0" fill="none" stroke="#b58b55" stroke-width="24"/>
+  <text x="400" y="820" text-anchor="middle" fill="#3b2923" font-family="Georgia,serif" font-size="42">ÉLÉGANCE</text>
+</svg>
