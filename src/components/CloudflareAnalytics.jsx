@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
-const token = import.meta.env.VITE_CF_ANALYTICS_TOKEN;
+const analyticsConfig = import.meta.env.VITE_CF_ANALYTICS_TOKEN || '';
+const token = analyticsConfig.match(/"token"\s*:\s*"([^"]+)"/)?.[1] || analyticsConfig.trim();
 
 function CloudflareAnalytics() {
   useEffect(() => {
