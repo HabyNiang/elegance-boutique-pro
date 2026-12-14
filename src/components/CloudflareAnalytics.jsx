@@ -7,7 +7,7 @@ function CloudflareAnalytics() {
     if (!import.meta.env.PROD || !token) return;
 
     const script = document.createElement('script');
-    script.defer = true;
+    script.type = 'module';
     script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
     script.setAttribute('data-cf-beacon', JSON.stringify({ token }));
     document.head.appendChild(script);
